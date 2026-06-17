@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  ::placeholder { color: #A39E93; }
+  ::-webkit-scrollbar { height: 0; width: 0; }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#E9E3D9;font-family:'IBM Plex Sans',sans-serif">
+  <div style="max-width:900px;margin:0 auto;padding:46px 28px 80px">
+
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#A9854E;margin-bottom:10px">Materiały · wersja mobilna</div>
+    <h1 style="font-family:'Spectral',serif;font-weight:600;font-size:32px;color:#2A2926;margin:0 0 12px;letter-spacing:-0.01em">Baza kamieni na telefonie</h1>
+    <p style="font-size:15px;line-height:1.65;color:#57544E;margin:0 0 36px;max-width:560px">Lista kart z próbką koloru i cenami za m² wg grubości. Dodawanie materiału (nazwa, kategoria, kraj, obróbka, grubości) na osobnym ekranie.</p>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:40px">
+
+      <!-- PHONE 1 — LIST -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+        <div style="font-weight:600;font-size:15px;color:#2A2926">Lista materiałów</div>
+        <x-import component="IOSDevice" from="./ios-frame.jsx" width="{{ w }}" height="{{ h }}" hint-size="384px,812px">
+          <div style="font-family:'IBM Plex Sans',sans-serif;min-height:100%;background:#F4EFE7;display:flex;flex-direction:column;padding-top:56px">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 18px 2px">
+              <div style="display:flex;align-items:center;gap:9px">
+                <div style="width:38px;height:38px;border-radius:10px;background:#FBF7EF;border:1px solid #E6DECF;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
+                  <img src="assets/logo-mark.png" alt="Derkacz" style="width:32px;height:auto;display:block" />
+                </div>
+                <span style="font-family:'Spectral',serif;font-size:15px;font-weight:600;color:#2A2926">Derkacz</span>
+              </div>
+              <div style="width:30px;height:30px;border-radius:50%;background:#E6DECF;color:#7A6A4D;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">MD</div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 18px 6px">
+              <h2 style="font-family:'Spectral',serif;font-weight:600;font-size:26px;color:#2A2926;margin:0">Materiały</h2>
+              <button style="display:inline-flex;align-items:center;gap:6px;background:#2E2C28;color:#F4EFE7;border:none;border-radius:9px;padding:9px 13px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600">
+                <svg width="13" height="13" viewBox="0 0 15 15"><rect x="6.6" y="2" width="1.8" height="11" rx="0.9" fill="currentColor"/><rect x="2" y="6.6" width="11" height="1.8" rx="0.9" fill="currentColor"/></svg>
+                Dodaj
+              </button>
+            </div>
+            <div style="padding:6px 18px 8px">
+              <div style="position:relative">
+                <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#A39E93;display:flex"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="10.4" y="10.8" width="5.4" height="1.7" rx="0.85" transform="rotate(45 10.4 10.8)" fill="currentColor"/></svg></span>
+                <input placeholder="Szukaj kamienia lub kraju…" style="width:100%;padding:11px 12px 11px 36px;border:1px solid #E0D9CC;border-radius:10px;background:#FCFAF6;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+              </div>
+            </div>
+            <div style="padding:2px 18px 12px;display:flex;gap:8px;overflow-x:auto">
+              <button style="flex-shrink:0;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:500;background:#2E2C28;color:#F4EFE7;border:1px solid #2E2C28;white-space:nowrap">Wszystkie</button>
+              <button style="flex-shrink:0;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:500;background:#FCFAF6;color:#57544E;border:1px solid #E0D9CC;white-space:nowrap">Granit</button>
+              <button style="flex-shrink:0;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:500;background:#FCFAF6;color:#57544E;border:1px solid #E0D9CC;white-space:nowrap">Marmur</button>
+              <button style="flex-shrink:0;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:500;background:#FCFAF6;color:#57544E;border:1px solid #E0D9CC;white-space:nowrap">Konglomerat</button>
+            </div>
+            <div style="padding:0 18px 16px;display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ rows }}" as="m" hint-placeholder-count="6">
+                <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:12px;padding:12px 13px">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="width:42px;height:42px;border-radius:9px;flex-shrink:0;background:{{ m.swatch }}"></div>
+                    <div style="flex:1;min-width:0">
+                      <div style="font-size:15px;font-weight:600;color:#2A2926">{{ m.stone }}</div>
+                      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9B968C;margin-top:3px">{{ m.code }} · {{ m.country }}</div>
+                    </div>
+                    <span style="display:inline-block;padding:3px 9px;border-radius:7px;font-size:11px;font-weight:600;background:{{ m.catStyle.bg }};color:{{ m.catStyle.fg }};flex-shrink:0">{{ m.cat }}</span>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:11px">
+                    <sc-for list="{{ m.thicknesses }}" as="t" hint-placeholder-count="3">
+                      <span style="display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px;border-radius:7px;background:#F1EBDF;border:1px solid #E6DECF;white-space:nowrap"><span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#8A6A2C;font-weight:500">{{ t.mm }}</span><span style="font-size:11.5px;font-weight:600;color:#2A2926">{{ t.priceFmt }}</span></span>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:auto;position:sticky;bottom:0;background:#FCFAF6;border-top:1px solid #E6DFD3;display:flex;justify-content:space-around;padding:9px 6px 26px">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#9B968C">
+                <svg width="20" height="20" viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="1.7" rx="0.85" fill="currentColor"/><rect x="2" y="8.2" width="14" height="1.7" rx="0.85" fill="currentColor"/><rect x="2" y="12.4" width="9" height="1.7" rx="0.85" fill="currentColor"/></svg>
+                <span style="font-size:10px;font-weight:500">Wyceny</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#9B968C">
+                <svg width="20" height="20" viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6.2" cy="7" r="1.4" fill="currentColor"/><path d="M3.4 13l3.5-3.3 2.4 2.1 2.8-2.5 2.1 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                <span style="font-size:10px;font-weight:500">Wystawa</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#9B968C">
+                <svg width="20" height="20" viewBox="0 0 18 18"><rect x="8.1" y="3" width="1.8" height="12" rx="0.9" fill="currentColor"/><rect x="3" y="8.1" width="12" height="1.8" rx="0.9" fill="currentColor"/></svg>
+                <span style="font-size:10px;font-weight:500">Nowa</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#A9854E">
+                <svg width="20" height="20" viewBox="0 0 18 18"><rect x="2.5" y="2.7" width="13" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10.3" width="13" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span style="font-size:10px;font-weight:600">Materiały</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#9B968C">
+                <svg width="20" height="20" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="1.7" fill="currentColor"/></svg>
+                <span style="font-size:10px;font-weight:500">Więcej</span>
+              </div>
+            </div>
+          </div>
+        </x-import>
+      </div>
+
+      <!-- PHONE 2 — ADD FORM -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+        <div style="font-weight:600;font-size:15px;color:#2A2926">Dodawanie materiału</div>
+        <x-import component="IOSDevice" from="./ios-frame.jsx" width="{{ w }}" height="{{ h }}" hint-size="384px,812px">
+          <div style="font-family:'IBM Plex Sans',sans-serif;min-height:100%;background:#F4EFE7;display:flex;flex-direction:column;padding-top:56px">
+            <div style="display:flex;align-items:center;gap:12px;padding:4px 16px 12px;border-bottom:1px solid #ECE4D7">
+              <div style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#FCFAF6;border:1px solid #E0D9CC;color:#2A2926;flex-shrink:0">
+                <svg width="15" height="15" viewBox="0 0 16 16"><path d="M10 2L4 8l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div style="font-family:'Spectral',serif;font-weight:600;font-size:18px;color:#2A2926">Nowy materiał</div>
+            </div>
+
+            <div style="flex:1;padding:16px;display:flex;flex-direction:column;gap:18px">
+              <div>
+                <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Nazwa kamienia</label>
+                <input placeholder="np. Bengal Black" style="width:100%;padding:12px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+              </div>
+              <div>
+                <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Kategoria</label>
+                <div style="display:flex;gap:7px;flex-wrap:wrap">
+                  <button style="padding:9px 14px;border-radius:9px;font-size:13px;font-weight:500;background:#2E2C28;color:#F4EFE7;border:1px solid #2E2C28">Granit</button>
+                  <button style="padding:9px 14px;border-radius:9px;font-size:13px;font-weight:500;background:#FFFDF9;color:#57544E;border:1px solid #E0D9CC">Marmur</button>
+                  <button style="padding:9px 14px;border-radius:9px;font-size:13px;font-weight:500;background:#FFFDF9;color:#57544E;border:1px solid #E0D9CC">Konglomerat</button>
+                </div>
+              </div>
+              <div>
+                <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Kraj pochodzenia</label>
+                <input placeholder="np. Indie" style="width:100%;padding:12px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
+                  <label style="font-size:12.5px;font-weight:500;color:#57544E">Grubości i ceny (cm → zł/m²)</label>
+                  <button style="display:inline-flex;align-items:center;gap:5px;background:#F1EBDF;color:#8A6A2C;border:1px solid #E6DECF;border-radius:8px;padding:6px 10px;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600">
+                    <svg width="11" height="11" viewBox="0 0 15 15"><rect x="6.6" y="2" width="1.8" height="11" rx="0.9" fill="currentColor"/><rect x="2" y="6.6" width="11" height="1.8" rx="0.9" fill="currentColor"/></svg>
+                    Dodaj
+                  </button>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:9px">
+                  <div style="display:flex;gap:9px;align-items:center">
+                    <input value="3" style="width:88px;padding:11px 12px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                    <div style="position:relative;flex:1">
+                      <input value="420" style="width:100%;padding:11px 42px 11px 12px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                      <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12.5px;color:#A39E93">zł/m²</span>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:9px;align-items:center">
+                    <input value="4" style="width:88px;padding:11px 12px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                    <div style="position:relative;flex:1">
+                      <input value="520" style="width:100%;padding:11px 42px 11px 12px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                      <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12.5px;color:#A39E93">zł/m²</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="position:sticky;bottom:0;background:#FCFAF6;border-top:1px solid #E6DFD3;padding:12px 16px 28px;display:flex;gap:10px">
+              <button style="flex:1;background:#FFFDF9;color:#57544E;border:1px solid #E0D9CC;border-radius:11px;padding:13px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600">Anuluj</button>
+              <button style="flex:2;background:#2E2C28;color:#F4EFE7;border:none;border-radius:11px;padding:13px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600">Zapisz materiał</button>
+            </div>
+          </div>
+        </x-import>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  catStyles = {
+    'Granit':      { bg:'#EFE6D3', fg:'#8A6A2C' },
+    'Marmur':      { bg:'#E4E9EF', fg:'#45586C' },
+    'Konglomerat': { bg:'#E5EDE3', fg:'#3F6B3C' },
+  };
+  materials = [
+    { stone:'Bengal Black', code:'GRA-001', cat:'Granit', country:'Indie',   swatch:'#2B2B2E', thicknesses:[{mm:'3cm',price:420},{mm:'4cm',price:520},{mm:'5cm',price:640}] },
+    { stone:'Bohus Red',    code:'GRA-002', cat:'Granit', country:'Szwecja', swatch:'#7C4A40', thicknesses:[{mm:'3cm',price:480},{mm:'4cm',price:590}] },
+    { stone:'Steel Grey',   code:'GRA-003', cat:'Granit', country:'Indie',   swatch:'#6E6E72', thicknesses:[{mm:'2cm',price:360},{mm:'3cm',price:440}] },
+    { stone:'Impala',       code:'GRA-004', cat:'Granit', country:'RPA',     swatch:'#5A5A60', thicknesses:[{mm:'3cm',price:400},{mm:'4cm',price:500}] },
+    { stone:'Biała Marianna',code:'MAR-001',cat:'Marmur', country:'Polska',  swatch:'#E4E0D6', thicknesses:[{mm:'2cm',price:520},{mm:'3cm',price:640}] },
+    { stone:'Konglomarmur', code:'KON-001', cat:'Konglomerat', country:'Włochy', swatch:'#C9BBA6', thicknesses:[{mm:'2cm',price:380},{mm:'3cm',price:460}] },
+  ];
+  fmt(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' zł'; }
+  renderVals() {
+    const rows = this.materials.map(m => ({
+      stone:m.stone, code:m.code, cat:m.cat, country:m.country, swatch:m.swatch,
+      catStyle:this.catStyles[m.cat],
+      thicknesses:m.thicknesses.map(t=>({mm:t.mm, priceFmt:this.fmt(t.price)})),
+    }));
+    return { w:384, h:812, rows };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  ::placeholder { color: #A39E93; }
+  ::-webkit-scrollbar { height: 0; width: 0; }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#E9E3D9;font-family:'IBM Plex Sans',sans-serif">
+  <div style="max-width:900px;margin:0 auto;padding:46px 28px 80px">
+
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#A9854E;margin-bottom:10px">Wystawa · wersja mobilna</div>
+    <h1 style="font-family:'Spectral',serif;font-weight:600;font-size:32px;color:#2A2926;margin:0 0 12px;letter-spacing:-0.01em">Wzorcownia na telefonie</h1>
+    <p style="font-size:15px;line-height:1.65;color:#57544E;margin:0 0 36px;max-width:560px">Lista pomników z miniaturami i filtrem po typie, a szczegóły otwierają się na osobnym ekranie — tak jak na desktopie.</p>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:40px">
+
+      <!-- PHONE 1 — LIST -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+        <div style="font-weight:600;font-size:15px;color:#2A2926">Lista + filtry</div>
+        <x-import component="IOSDevice" from="./ios-frame.jsx" width="{{ w }}" height="{{ h }}" hint-size="384px,812px">
+          <div style="font-family:'IBM Plex Sans',sans-serif;min-height:100%;background:#F4EFE7;display:flex;flex-direction:column;padding-top:56px">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 18px 2px">
+              <div style="display:flex;align-items:center;gap:9px">
+                <div style="width:38px;height:38px;border-radius:10px;background:#FBF7EF;border:1px solid #E6DECF;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden">
+                  <img src="assets/logo-mark.png" alt="Derkacz" style="width:32px;height:auto;display:block" />
+                </div>
+                <span style="font-family:'Spectral',serif;font-size:15px;font-weight:600;color:#2A2926">Derkacz</span>
+              </div>
+              <div style="width:30px;height:30px;border-radius:50%;background:#E6DECF;color:#7A6A4D;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">MD</div>
+            </div>
+            <div style="padding:10px 18px 6px">
+              <h2 style="font-family:'Spectral',serif;font-weight:600;font-size:26px;color:#2A2926;margin:0">Wystawa</h2>
+              <div style="font-size:12.5px;color:#8B877E;margin-top:2px">6 wzorów · ceny ustandaryzowane</div>
+            </div>
+            <div style="padding:6px 18px 8px">
+              <div style="position:relative">
+                <span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#A39E93;display:flex"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="10.4" y="10.8" width="5.4" height="1.7" rx="0.85" transform="rotate(45 10.4 10.8)" fill="currentColor"/></svg></span>
+                <input placeholder="Szukaj nazwy, ID lub kamienia…" style="width:100%;padding:11px 12px 11px 36px;border:1px solid #E0D9CC;border-radius:10px;background:#FCFAF6;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+              </div>
+            </div>
+            <div style="padding:2px 18px 12px;display:flex;gap:8px;overflow-x:auto">
+              <button style="flex-shrink:0;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:500;background:#2E2C28;color:#F4EFE7;border:1px solid #2E2C28;white-space:nowrap">Wszystkie</button>
+              <button style="flex-shrink:0;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:500;background:#FCFAF6;color:#57544E;border:1px solid #E0D9CC;white-space:nowrap">Pojedynczy</button>
+              <button style="flex-shrink:0;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:500;background:#FCFAF6;color:#57544E;border:1px solid #E0D9CC;white-space:nowrap">Podwójny</button>
+              <button style="flex-shrink:0;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:500;background:#FCFAF6;color:#57544E;border:1px solid #E0D9CC;white-space:nowrap">Urnowy</button>
+              <button style="flex-shrink:0;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:500;background:#FCFAF6;color:#57544E;border:1px solid #E0D9CC;white-space:nowrap">Dziecięcy</button>
+            </div>
+            <div style="padding:0 18px 16px;display:flex;flex-direction:column;gap:11px">
+              <sc-for list="{{ rows }}" as="m" hint-placeholder-count="5">
+                <div style="display:flex;gap:12px;padding:10px;background:#FCFAF6;border:1px solid #ECE4D7;border-radius:13px;align-items:center">
+                  <div style="width:92px;height:78px;flex-shrink:0;border-radius:9px;position:relative;background:repeating-linear-gradient(135deg,#E7DECE 0 9px,#F1EADB 9px 18px)">
+                    <span style="position:absolute;top:6px;left:6px;font-family:'IBM Plex Mono',monospace;font-size:8.5px;font-weight:500;color:#2A2926;background:#F4EFE7;border:1px solid #E0D9CC;padding:2px 5px;border-radius:999px">{{ m.id }}</span>
+                  </div>
+                  <div style="flex:1;min-width:0">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <span style="font-family:'Spectral',serif;font-weight:600;font-size:15.5px;color:#2A2926;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.name }}</span>
+                    </div>
+                    <span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:600;background:{{ m.groupStyle.bg }};color:{{ m.groupStyle.fg }};margin-top:5px">{{ m.type }}</span>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#9B968C;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.mainMaterial }}</div>
+                  </div>
+                  <div style="text-align:right;flex-shrink:0">
+                    <div style="font-family:'Spectral',serif;font-weight:600;font-size:16px;color:#7A6A4D">{{ m.priceExpoFmt }}</div>
+                    <div style="font-size:10.5px;color:#A39E93;margin-top:2px">nowy {{ m.priceNewFmt }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <div style="margin-top:auto;position:sticky;bottom:0;background:#FCFAF6;border-top:1px solid #E6DFD3;display:flex;justify-content:space-around;padding:9px 6px 26px">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#9B968C">
+                <svg width="20" height="20" viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="1.7" rx="0.85" fill="currentColor"/><rect x="2" y="8.2" width="14" height="1.7" rx="0.85" fill="currentColor"/><rect x="2" y="12.4" width="9" height="1.7" rx="0.85" fill="currentColor"/></svg>
+                <span style="font-size:10px;font-weight:500">Wyceny</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#A9854E">
+                <svg width="20" height="20" viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6.2" cy="7" r="1.4" fill="currentColor"/><path d="M3.4 13l3.5-3.3 2.4 2.1 2.8-2.5 2.1 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+                <span style="font-size:10px;font-weight:600">Wystawa</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#9B968C">
+                <svg width="20" height="20" viewBox="0 0 18 18"><rect x="8.1" y="3" width="1.8" height="12" rx="0.9" fill="currentColor"/><rect x="3" y="8.1" width="12" height="1.8" rx="0.9" fill="currentColor"/></svg>
+                <span style="font-size:10px;font-weight:500">Nowa</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#9B968C">
+                <svg width="20" height="20" viewBox="0 0 18 18"><rect x="2.5" y="2.7" width="13" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10.3" width="13" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span style="font-size:10px;font-weight:500">Materiały</span>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#9B968C">
+                <svg width="20" height="20" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="1.7" fill="currentColor"/></svg>
+                <span style="font-size:10px;font-weight:500">Więcej</span>
+              </div>
+            </div>
+          </div>
+        </x-import>
+      </div>
+
+      <!-- PHONE 2 — DETAIL -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+        <div style="font-weight:600;font-size:15px;color:#2A2926">Szczegóły pomnika</div>
+        <x-import component="IOSDevice" from="./ios-frame.jsx" width="{{ w }}" height="{{ h }}" hint-size="384px,812px">
+          <div style="font-family:'IBM Plex Sans',sans-serif;min-height:100%;background:#F4EFE7;padding-top:56px">
+            <div style="display:flex;align-items:center;gap:12px;padding:4px 16px 12px;border-bottom:1px solid #ECE4D7">
+              <div style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:#FCFAF6;border:1px solid #E0D9CC;color:#2A2926;flex-shrink:0">
+                <svg width="15" height="15" viewBox="0 0 16 16"><path d="M10 2L4 8l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div style="min-width:0">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#9B968C">Wystawa / {{ sel.id }}</div>
+                <div style="font-family:'Spectral',serif;font-weight:600;font-size:17px;color:#2A2926;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ sel.name }}</div>
+              </div>
+            </div>
+
+            <div style="padding:14px 16px">
+              <div style="height:188px;border-radius:14px;position:relative;background:repeating-linear-gradient(135deg,#E7DECE 0 12px,#F1EADB 12px 24px);display:flex;align-items:center;justify-content:center;border:1px solid #ECE4D7">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#A99E86;background:rgba(252,250,246,0.7);padding:5px 11px;border-radius:8px">zdjęcie pomnika · {{ sel.id }}</span>
+                <span style="position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#3F6B3C;background:#E5EDE3;padding:4px 9px;border-radius:999px"><span style="width:5px;height:5px;border-radius:50%;background:#5E9A56"></span>Na wystawie</span>
+              </div>
+
+              <div style="margin-top:16px">
+                <h3 style="font-family:'Spectral',serif;font-weight:600;font-size:22px;color:#2A2926;margin:0">{{ sel.name }}</h3>
+                <div style="font-size:12.5px;color:#8B877E;margin-top:4px">{{ sel.type }} · materiał główny: {{ sel.mainMaterial }}</div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:11px;margin-top:16px">
+                <div style="border:1px solid #ECE4D7;border-radius:12px;padding:14px 16px;background:#FBF7F0;display:flex;align-items:center;justify-content:space-between">
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:#9B968C">Cena nowego<br>w tym szablonie</div>
+                  <div style="font-family:'Spectral',serif;font-weight:600;font-size:24px;color:#2A2926">{{ sel.priceNewFmt }}</div>
+                </div>
+                <div style="border-radius:12px;padding:14px 16px;background:#2E2C28;display:flex;align-items:center;justify-content:space-between">
+                  <div>
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:#B89A63">Cena z wystawy</div>
+                    <div style="display:inline-block;font-size:11px;font-weight:600;color:#9FC79A;background:rgba(94,154,86,0.16);padding:2px 8px;border-radius:999px;margin-top:6px">{{ sel.savingsFmt }} taniej</div>
+                  </div>
+                  <div style="font-family:'Spectral',serif;font-weight:600;font-size:24px;color:#F4EFE7">{{ sel.priceExpoFmt }}</div>
+                </div>
+              </div>
+
+              <button style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#A9854E;color:#211F1C;border:none;border-radius:11px;padding:13px;font-family:'IBM Plex Sans',sans-serif;font-size:14.5px;font-weight:600;margin-top:14px">
+                <svg width="15" height="15" viewBox="0 0 15 15"><rect x="6.6" y="2" width="1.8" height="11" rx="0.9" fill="currentColor"/><rect x="2" y="6.6" width="11" height="1.8" rx="0.9" fill="currentColor"/></svg>
+                Stwórz wycenę z tego wzoru
+              </button>
+
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin:20px 0 9px">Materiały elementów</div>
+              <div style="border:1px solid #ECE4D7;border-radius:12px;overflow:hidden;background:#FCFAF6">
+                <sc-for list="{{ sel.elements }}" as="e" hint-placeholder-count="4">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #F1EBE0">
+                    <span style="font-size:13px;color:#57544E">{{ e.el }}</span>
+                    <span style="font-size:13px;font-weight:600;color:#2A2926;white-space:nowrap">{{ e.material }}</span>
+                  </div>
+                </sc-for>
+              </div>
+
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin:20px 0 9px">Specyfikacja</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:22px">
+                <div style="border:1px solid #ECE4D7;border-radius:11px;padding:11px 13px;background:#FCFAF6"><div style="font-size:10.5px;color:#9B968C">Wymiary</div><div style="font-size:13px;font-weight:600;color:#2A2926;margin-top:3px">{{ sel.dims }}</div></div>
+                <div style="border:1px solid #ECE4D7;border-radius:11px;padding:11px 13px;background:#FCFAF6"><div style="font-size:10.5px;color:#9B968C">Obróbka</div><div style="font-size:13px;font-weight:600;color:#2A2926;margin-top:3px">{{ sel.finish }}</div></div>
+              </div>
+            </div>
+          </div>
+        </x-import>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  groupStyles = {
+    'Pojedynczy': { bg:'#EFE6D3', fg:'#8A6A2C' },
+    'Podwójny':   { bg:'#E4E9EF', fg:'#45586C' },
+    'Urnowy':     { bg:'#E5EDE3', fg:'#3F6B3C' },
+    'Dziecięcy':  { bg:'#F0E6E0', fg:'#8A5A45' },
+  };
+
+  monuments = [
+    { id:'WYS-014', name:'Klasyk pojedynczy', type:'Pojedynczy', group:'Pojedynczy', mainMaterial:'Bengal Black', priceNew:9800, priceExpo:7200, finish:'Poler', dims:'120 × 250 cm', country:'Indie',
+      elements:[ {el:'Płyta', material:'Bengal Black'}, {el:'Cokoły', material:'Bengal Black'}, {el:'Okładziny', material:'Bengal Black'}, {el:'Tablica', material:'Bengal Black'} ] },
+    { id:'WYS-013', name:'Podwójny Bohus', type:'Podwójny', group:'Podwójny', mainMaterial:'Bohus Red', priceNew:16400, priceExpo:12900, finish:'Poler', dims:'200 × 250 cm', country:'Szwecja' },
+    { id:'WYS-011', name:'Słupek–ściana', type:'Pojedynczy', group:'Pojedynczy', mainMaterial:'Steel Grey', priceNew:11300, priceExpo:8500, finish:'Szczotkowane', dims:'120 × 250 cm', country:'Indie' },
+    { id:'WYS-009', name:'Urnowy Impala', type:'Urnowy', group:'Urnowy', mainMaterial:'Impala', priceNew:5600, priceExpo:3900, finish:'Poler', dims:'80 × 100 cm', country:'RPA' },
+    { id:'WYS-007', name:'Klasyk na pasku', type:'Pojedynczy na pasku', group:'Pojedynczy', mainMaterial:'Granit Strzegom', priceNew:10900, priceExpo:7900, finish:'Poler / Płomień', dims:'120 × 250 cm', country:'Polska' },
+    { id:'WYS-005', name:'Aniołek dziecięcy', type:'Dziecięcy', group:'Dziecięcy', mainMaterial:'Marmur Biała Marianna', priceNew:4200, priceExpo:2800, finish:'Poler', dims:'70 × 140 cm', country:'Polska' },
+  ];
+
+  fmt(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' zł'; }
+
+  renderVals() {
+    const rows = this.monuments.map(m => ({
+      id: m.id, name: m.name, type: m.type, mainMaterial: m.mainMaterial,
+      groupStyle: this.groupStyles[m.group],
+      priceExpoFmt: this.fmt(m.priceExpo),
+      priceNewFmt: this.fmt(m.priceNew),
+    }));
+    const s0 = this.monuments[0];
+    const sel = {
+      id: s0.id, name: s0.name, type: s0.type, mainMaterial: s0.mainMaterial,
+      dims: s0.dims, finish: s0.finish,
+      priceNewFmt: this.fmt(s0.priceNew),
+      priceExpoFmt: this.fmt(s0.priceExpo),
+      savingsFmt: '−' + this.fmt(s0.priceNew - s0.priceExpo),
+      elements: s0.elements,
+    };
+    return { w: 384, h: 812, rows, sel };
+  }
+}
+</script>
+</body>
+</html>

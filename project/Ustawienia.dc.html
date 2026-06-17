@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  ::placeholder { color: #A39E93; }
+</style>
+</helmet>
+
+<div data-screen-label="Ustawienia" style="display:flex;min-height:100vh;background:#F4EFE7;font-family:'IBM Plex Sans',sans-serif">
+
+  <!-- SIDEBAR -->
+  <div style="width:236px;flex-shrink:0;background:#2E2C28;color:#CFC9BE;padding:24px 16px;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;justify-content:center;padding:6px 0 2px">
+      <a href="Wyceny.dc.html" style="display:block"><img src="assets/logo.webp" alt="Zakład Kamieniarski Derkacz" style="width:150px;height:auto;display:block" /></a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <a href="Wyceny.dc.html" style="text-decoration:none;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#A8A296;font-weight:500;font-size:14px;cursor:pointer" style-hover="background:#36332E;color:#E0DACE">
+        <svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="1.7" rx="0.85" fill="currentColor"/><rect x="2" y="8.2" width="14" height="1.7" rx="0.85" fill="currentColor"/><rect x="2" y="12.4" width="9" height="1.7" rx="0.85" fill="currentColor"/></svg>
+        Wyceny
+      </a>
+      <a href="Wystawa.dc.html" style="text-decoration:none;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#A8A296;font-weight:500;font-size:14px;cursor:pointer" style-hover="background:#36332E;color:#E0DACE">
+        <svg width="18" height="18" viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6.2" cy="7" r="1.4" fill="currentColor"/><path d="M3.4 13l3.5-3.3 2.4 2.1 2.8-2.5 2.1 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        Wystawa
+      </a>
+      <a href="Materialy.dc.html" style="text-decoration:none;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#A8A296;font-weight:500;font-size:14px;cursor:pointer" style-hover="background:#36332E;color:#E0DACE">
+        <svg width="18" height="18" viewBox="0 0 18 18"><rect x="2.5" y="2.7" width="13" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10.3" width="13" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        Materiały
+      </a>
+      <a href="Nowa%20wycena.dc.html" style="text-decoration:none;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#A8A296;font-weight:500;font-size:14px;cursor:pointer" style-hover="background:#36332E;color:#E0DACE">
+        <svg width="18" height="18" viewBox="0 0 18 18"><rect x="8.1" y="3" width="1.8" height="12" rx="0.9" fill="currentColor"/><rect x="3" y="8.1" width="12" height="1.8" rx="0.9" fill="currentColor"/></svg>
+        Nowa wycena
+      </a>
+      <a href="Ustawienia.dc.html" style="text-decoration:none;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;background:#3C3934;color:#F4EFE7;font-weight:500;font-size:14px">
+        <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="1.7" fill="currentColor"/></svg>
+        Ustawienia
+      </a>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid #3C3934">
+      <div style="width:32px;height:32px;border-radius:50%;background:#4A463F;color:#D9D3C7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">MD</div>
+      <div style="line-height:1.25"><div style="font-size:13px;color:#E7E1D6">Mariusz</div><div style="font-size:11px;color:#8C867B">Właściciel</div></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 30px;border-bottom:1px solid #E6DFD3;background:#FCFAF6">
+      <div>
+        <h2 style="font-family:'Spectral',serif;font-weight:600;font-size:25px;color:#2A2926;margin:0">Ustawienia</h2>
+        <div style="font-size:13px;color:#8B877E;margin-top:2px">Dane firmy, stawki i parametry wyceny</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size:13px;color:#8A6A2C">Niezapisane zmiany</span>
+        </sc-if>
+        <button onClick="{{ onSave }}" style="display:inline-flex;align-items:center;gap:8px;background:#2E2C28;color:#F4EFE7;border:none;border-radius:10px;padding:12px 20px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer" style-hover="background:#A9854E;color:#211F1C">
+          <svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {{ saveLabel }}
+        </button>
+      </div>
+    </div>
+
+    <div style="padding:26px 30px 44px;max-width:1000px;display:flex;flex-direction:column;gap:22px">
+
+      <!-- DANE FIRMY -->
+      <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:24px 26px">
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:20px">
+          <div style="width:34px;height:34px;border-radius:9px;background:#EFE6D3;color:#8A6A2C;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 15V6l6-3 6 3v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="7" y="10" width="4" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+          <div>
+            <div style="font-family:'Spectral',serif;font-weight:600;font-size:18px;color:#2A2926">Dane firmy</div>
+            <div style="font-size:12.5px;color:#8B877E">Pojawiają się w nagłówku i na ofertach</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0">
+            <div style="width:120px;height:120px;border-radius:14px;background:#2E2C28;display:flex;align-items:center;justify-content:center;padding:10px">
+              <img src="assets/logo.webp" alt="Logo" style="max-width:100%;max-height:100%;display:block" />
+            </div>
+            <button style="font-size:12.5px;font-weight:600;color:#8A6A2C;background:none;border:none;cursor:pointer">Zmień logo</button>
+          </div>
+          <div style="flex:1;min-width:320px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div style="grid-column:1 / -1">
+              <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Nazwa firmy</label>
+              <input value="{{ f.firmaNazwa }}" onChange="{{ h.firmaNazwa }}" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+            </div>
+            <div style="grid-column:1 / -1">
+              <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Adres</label>
+              <input value="{{ f.firmaAdres }}" onChange="{{ h.firmaAdres }}" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+            </div>
+            <div>
+              <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">NIP</label>
+              <input value="{{ f.firmaNip }}" onChange="{{ h.firmaNip }}" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+            </div>
+            <div>
+              <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Telefon</label>
+              <input value="{{ f.firmaTel }}" onChange="{{ h.firmaTel }}" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+            </div>
+            <div style="grid-column:1 / -1">
+              <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">E-mail</label>
+              <input value="{{ f.firmaEmail }}" onChange="{{ h.firmaEmail }}" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAWKI -->
+      <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:24px 26px">
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:6px">
+          <div style="width:34px;height:34px;border-radius:9px;background:#EFE6D3;color:#8A6A2C;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 2v14M5.5 5.5h5a2 2 0 010 4H7a2 2 0 000 4h5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div>
+            <div style="font-family:'Spectral',serif;font-weight:600;font-size:18px;color:#2A2926">Stawki i ceny</div>
+            <div style="font-size:12.5px;color:#8B877E">Używane w kreatorze Nowej wyceny do liczenia</div>
+          </div>
+        </div>
+
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.07em;text-transform:uppercase;color:#9B968C;margin:20px 0 12px">Liternictwo i zdobienia</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+          <sc-for list="{{ ratesLitery }}" as="r" hint-placeholder-count="3">
+            <div>
+              <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">{{ r.label }}</label>
+              <div style="position:relative">
+                <input value="{{ r.value }}" onChange="{{ r.onChange }}" style="width:100%;padding:11px 56px 11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                <span style="position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12.5px;color:#A39E93">{{ r.unit }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.07em;text-transform:uppercase;color:#9B968C;margin:22px 0 12px">Opaska — kostka (zł/m²)</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+          <sc-for list="{{ ratesKostka }}" as="r" hint-placeholder-count="3">
+            <div>
+              <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">{{ r.label }}</label>
+              <div style="position:relative">
+                <input value="{{ r.value }}" onChange="{{ r.onChange }}" style="width:100%;padding:11px 56px 11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                <span style="position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12.5px;color:#A39E93">zł/m²</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.07em;text-transform:uppercase;color:#9B968C;margin:22px 0 12px">Montaż, transport i fundament</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+          <sc-for list="{{ ratesMontaz }}" as="r" hint-placeholder-count="4">
+            <div>
+              <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">{{ r.label }}</label>
+              <div style="position:relative">
+                <input value="{{ r.value }}" onChange="{{ r.onChange }}" style="width:100%;padding:11px 56px 11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                <span style="position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12.5px;color:#A39E93">{{ r.unit }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- PARAMETRY WYCENY -->
+      <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:24px 26px">
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:20px">
+          <div style="width:34px;height:34px;border-radius:9px;background:#EFE6D3;color:#8A6A2C;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18"><rect x="3" y="2.5" width="12" height="13" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 6.5h6M6 9.5h6M6 12.5h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div>
+            <div style="font-family:'Spectral',serif;font-weight:600;font-size:18px;color:#2A2926">Parametry wyceny</div>
+            <div style="font-size:12.5px;color:#8B877E">Numeracja, marża i podatek</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+          <div>
+            <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Domyślny narzut / marża</label>
+            <div style="position:relative">
+              <input value="{{ f.narzut }}" onChange="{{ h.narzut }}" style="width:100%;padding:11px 40px 11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+              <span style="position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12.5px;color:#A39E93">%</span>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Stawka VAT</label>
+            <div style="position:relative">
+              <input value="{{ f.vat }}" onChange="{{ h.vat }}" style="width:100%;padding:11px 40px 11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+              <span style="position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12.5px;color:#A39E93">%</span>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Ważność oferty</label>
+            <div style="position:relative">
+              <input value="{{ f.waznosc }}" onChange="{{ h.waznosc }}" style="width:100%;padding:11px 48px 11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+              <span style="position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12.5px;color:#A39E93">dni</span>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Prefiks numeracji</label>
+            <input value="{{ f.prefix }}" onChange="{{ h.prefix }}" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+          </div>
+          <div style="grid-column:2 / -1;display:flex;align-items:flex-end">
+            <button onClick="{{ tg.brutto }}" style="display:inline-flex;align-items:center;gap:11px;cursor:pointer;background:none;border:none;padding:0 0 11px">
+              <span style="width:46px;height:26px;border-radius:999px;background:{{ bruttoTrackBg }};position:relative;display:inline-block">
+                <span style="position:absolute;top:3px;left:{{ bruttoKnobLeft }};width:20px;height:20px;border-radius:50%;background:#FCFAF6"></span>
+              </span>
+              <span style="font-size:13.5px;font-weight:500;color:#2A2926">Pokazuj ceny brutto (z VAT) na ofercie</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    dirty: false,
+    form: {
+      firmaNazwa: 'Zakład Kamieniarski Mariusz Derkacz',
+      firmaAdres: 'ul. Kamienna 14, 20-001 Lublin',
+      firmaNip: '712-345-67-89',
+      firmaTel: '601 234 567',
+      firmaEmail: 'biuro@derkacz-kamieniarstwo.pl',
+      // stawki
+      literaKuta: 18, literaPiaskowana: 0, lampion: 180,
+      kostkaGranit: 350, kostkaBeton: 130, kostkaPosypka: 190,
+      transportKm: 4, fundamentM3: 450, montazPojedynczy: 900, demontaz: 400,
+      // parametry
+      narzut: 15, vat: 23, waznosc: 30, prefix: 'WYC-2026-', brutto: false,
+    },
+  };
+
+  setF(k, v){ this.setState(s=>({ form:{...s.form, [k]:v}, dirty:true })); }
+
+  renderVals(){
+    const f=this.state.form;
+    const h={};
+    ['firmaNazwa','firmaAdres','firmaNip','firmaTel','firmaEmail','narzut','vat','waznosc','prefix']
+      .forEach(k=> h[k]=(e)=>this.setF(k,e.target.value));
+
+    const rate=(k,label,unit)=>({ label, unit, value:f[k], onChange:(e)=>this.setF(k,e.target.value) });
+    const ratesLitery=[
+      rate('literaKuta','Litera ręcznie kuta','zł/szt'),
+      rate('literaPiaskowana','Litera piaskowana','zł/szt'),
+      rate('lampion','Lampion / wazon','zł/szt'),
+    ];
+    const ratesKostka=[
+      { label:'Kostka granitowa', value:f.kostkaGranit, onChange:(e)=>this.setF('kostkaGranit',e.target.value) },
+      { label:'Kostka betonowa', value:f.kostkaBeton, onChange:(e)=>this.setF('kostkaBeton',e.target.value) },
+      { label:'Kostka z posypką', value:f.kostkaPosypka, onChange:(e)=>this.setF('kostkaPosypka',e.target.value) },
+    ];
+    const ratesMontaz=[
+      rate('transportKm','Transport','zł/km'),
+      rate('fundamentM3','Fundament betonowy','zł/m³'),
+      rate('montazPojedynczy','Montaż pojedynczy','zł'),
+      rate('demontaz','Demontaż starego','zł'),
+    ];
+
+    const trackOn='#5E7C56', trackOff='#46423B';
+    return {
+      f, dirty:this.state.dirty,
+      saveLabel: this.state.dirty ? 'Zapisz zmiany' : 'Zapisano',
+      onSave: ()=>this.setState({dirty:false}),
+      h, ratesLitery, ratesKostka, ratesMontaz,
+      tg:{ brutto:()=>this.setF('brutto', !f.brutto) },
+      bruttoTrackBg: f.brutto?trackOn:trackOff, bruttoKnobLeft: f.brutto?'23px':'3px',
+    };
+  }
+}
+</script>
+</body>
+</html>

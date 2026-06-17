@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  ::placeholder { color: #A39E93; }
+</style>
+</helmet>
+
+<div data-screen-label="Nowa wycena" style="display:flex;min-height:100vh;background:#F4EFE7;font-family:'IBM Plex Sans',sans-serif">
+
+  <!-- SIDEBAR -->
+  <div style="width:236px;flex-shrink:0;background:#2E2C28;color:#CFC9BE;padding:24px 16px;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;justify-content:center;padding:6px 0 2px">
+      <a href="Wyceny.dc.html" style="display:block"><img src="assets/logo.webp" alt="Zakład Kamieniarski Derkacz" style="width:150px;height:auto;display:block" /></a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3px">
+      <a href="Wyceny.dc.html" style="text-decoration:none;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#A8A296;font-weight:500;font-size:14px;cursor:pointer" style-hover="background:#36332E;color:#E0DACE">
+        <svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="1.7" rx="0.85" fill="currentColor"/><rect x="2" y="8.2" width="14" height="1.7" rx="0.85" fill="currentColor"/><rect x="2" y="12.4" width="9" height="1.7" rx="0.85" fill="currentColor"/></svg>
+        Wyceny
+      </a>
+      <a href="Wystawa.dc.html" style="text-decoration:none;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#A8A296;font-weight:500;font-size:14px;cursor:pointer" style-hover="background:#36332E;color:#E0DACE">
+        <svg width="18" height="18" viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6.2" cy="7" r="1.4" fill="currentColor"/><path d="M3.4 13l3.5-3.3 2.4 2.1 2.8-2.5 2.1 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        Wystawa
+      </a>
+      <a href="Materialy.dc.html" style="text-decoration:none;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#A8A296;font-weight:500;font-size:14px;cursor:pointer" style-hover="background:#36332E;color:#E0DACE">
+        <svg width="18" height="18" viewBox="0 0 18 18"><rect x="2.5" y="2.7" width="13" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.5" y="10.3" width="13" height="5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        Materiały
+      </a>
+      <a href="Nowa%20wycena.dc.html" style="text-decoration:none;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;background:#3C3934;color:#F4EFE7;font-weight:500;font-size:14px">
+        <svg width="18" height="18" viewBox="0 0 18 18"><rect x="8.1" y="3" width="1.8" height="12" rx="0.9" fill="currentColor"/><rect x="3" y="8.1" width="12" height="1.8" rx="0.9" fill="currentColor"/></svg>
+        Nowa wycena
+      </a>
+      <a href="Ustawienia.dc.html" style="text-decoration:none;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;color:#A8A296;font-weight:500;font-size:14px;cursor:pointer" style-hover="background:#36332E;color:#E0DACE">
+        <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5.4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="1.7" fill="currentColor"/></svg>
+        Ustawienia
+      </a>
+    </div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid #3C3934">
+      <div style="width:32px;height:32px;border-radius:50%;background:#4A463F;color:#D9D3C7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">MD</div>
+      <div style="line-height:1.25"><div style="font-size:13px;color:#E7E1D6">Mariusz</div><div style="font-size:11px;color:#8C867B">Właściciel</div></div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <div style="padding:22px 30px 18px;border-bottom:1px solid #E6DFD3;background:#FCFAF6">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px">
+        <div>
+          <h2 style="font-family:'Spectral',serif;font-weight:600;font-size:25px;color:#2A2926;margin:0">Nowa wycena</h2>
+          <div style="font-size:13px;color:#8B877E;margin-top:2px">{{ quoteNo }} · {{ typeLabel }}</div>
+        </div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#9B968C">Krok {{ stepNo }} z 6</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="6">
+          <button onClick="{{ st.onGo }}" style="display:flex;align-items:center;gap:9px;padding:8px 14px 8px 9px;border-radius:10px;cursor:pointer;background:{{ st.bg }};border:1px solid {{ st.border }}">
+            <span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;background:{{ st.numBg }};color:{{ st.numFg }}">{{ st.num }}</span>
+            <span style="font-size:13px;font-weight:500;color:{{ st.fg }}">{{ st.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="flex:1;display:flex;align-items:flex-start;gap:24px;padding:24px 30px 36px">
+
+      <!-- CONTENT -->
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+        <!-- ===== STEP 1 — MATERIAŁY ===== -->
+        <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:22px 24px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:14px">Materiał główny</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <sc-for list="{{ mainMatOptions }}" as="o" hint-placeholder-count="7">
+                  <button onClick="{{ o.onSelect }}" style="display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:10px;cursor:pointer;background:{{ o.bg }};border:1px solid {{ o.border }}">
+                    <span style="width:20px;height:20px;border-radius:5px;background:{{ o.swatch }};flex-shrink:0;border:1px solid rgba(0,0,0,0.08)"></span>
+                    <span style="font-size:13.5px;font-weight:500;color:{{ o.fg }}">{{ o.label }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:22px 24px">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C">Materiały pomocnicze</div>
+                <div style="font-size:12.5px;color:#9B968C">opcjonalne · maks. 2 · wybrano {{ auxCount }}</div>
+              </div>
+              <div style="font-size:12.5px;color:#8B877E;margin-bottom:14px">Np. paski, wstawki czy elementy tablicy w innym kamieniu. Nie są wymagane — możesz przejść dalej.</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <sc-for list="{{ auxMatOptions }}" as="o" hint-placeholder-count="7">
+                  <button onClick="{{ o.onToggle }}" style="display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:10px;cursor:{{ o.cursor }};opacity:{{ o.opacity }};background:{{ o.bg }};border:1px solid {{ o.border }}">
+                    <span style="width:20px;height:20px;border-radius:5px;background:{{ o.swatch }};flex-shrink:0;border:1px solid rgba(0,0,0,0.08)"></span>
+                    <span style="font-size:13.5px;font-weight:500;color:{{ o.fg }}">{{ o.label }}</span>
+                    <sc-if value="{{ o.active }}" hint-placeholder-val="{{ false }}"><span style="color:{{ o.fg }};display:flex"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></sc-if>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ===== STEP 2 — WYMIARY ===== -->
+        <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:22px 24px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:14px">Typ nagrobka</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <sc-for list="{{ typeOptions }}" as="o" hint-placeholder-count="4">
+                  <button onClick="{{ o.onSelect }}" style="flex:1;min-width:130px;text-align:left;padding:14px 16px;border-radius:12px;cursor:pointer;background:{{ o.bg }};border:1px solid {{ o.border }}">
+                    <div style="font-size:14.5px;font-weight:600;color:{{ o.fg }}">{{ o.label }}</div>
+                    <div style="font-size:12px;color:{{ o.sub }};margin-top:3px">{{ o.hint }}</div>
+                  </button>
+                </sc-for>
+              </div>
+
+              <sc-if value="{{ showVariant }}" hint-placeholder-val="{{ true }}">
+                <div style="margin-top:18px">
+                  <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:10px">Wariant</div>
+                  <div style="display:flex;gap:8px">
+                    <sc-for list="{{ variantOptions }}" as="o" hint-placeholder-count="2">
+                      <button onClick="{{ o.onSelect }}" style="padding:10px 16px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:500;background:{{ o.bg }};color:{{ o.fg }};border:1px solid {{ o.border }}">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
+              <div style="display:flex;gap:14px;margin-top:18px;flex-wrap:wrap">
+                <div>
+                  <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Długość grobu (cm)</label>
+                  <input value="{{ f.grobLen }}" onChange="{{ h.grobLen }}" style="width:140px;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                </div>
+                <div>
+                  <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Szerokość grobu (cm)</label>
+                  <input value="{{ f.grobWid }}" onChange="{{ h.grobWid }}" style="width:140px;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                </div>
+              </div>
+            </div>
+
+            <!-- LEVELS -->
+            <sc-for list="{{ levelVMs }}" as="lv" hint-placeholder-count="3">
+              <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:20px 22px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <div style="font-family:'Spectral',serif;font-weight:600;font-size:17px;color:#2A2926">{{ lv.name }}</div>
+                    <div style="display:flex;gap:6px">
+                      <sc-for list="{{ lv.matButtons }}" as="mb" hint-placeholder-count="2">
+                        <button onClick="{{ mb.onSelect }}" style="display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:8px;cursor:pointer;background:{{ mb.bg }};border:1px solid {{ mb.border }}">
+                          <span style="width:14px;height:14px;border-radius:4px;background:{{ mb.swatch }};flex-shrink:0;border:1px solid rgba(0,0,0,0.08)"></span>
+                          <span style="font-size:12.5px;font-weight:500;color:{{ mb.fg }}">{{ mb.label }}</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:9px">
+                    <span style="font-size:12.5px;color:#8B877E">Grubość</span>
+                    <div style="position:relative">
+                      <input value="{{ lv.th }}" onChange="{{ lv.onTh }}" style="width:78px;padding:9px 32px 9px 11px;border:1px solid #E0D9CC;border-radius:9px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:#2A2926;outline:none;text-align:center" style-focus="border-color:#A9854E" />
+                      <span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:#A39E93">cm</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1.5fr 78px 78px 56px 104px 38px;gap:10px;padding:0 4px 8px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:#9B968C">
+                  <div>Element</div><div>Szer.</div><div>Wys.</div><div>Ilość</div><div style="text-align:right">Koszt</div><div></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <sc-for list="{{ lv.elements }}" as="e" hint-placeholder-count="3">
+                    <div style="display:grid;grid-template-columns:1.5fr 78px 78px 56px 104px 38px;gap:10px;align-items:center">
+                      <input value="{{ e.name }}" onChange="{{ e.onName }}" style="padding:9px 12px;border:1px solid #E0D9CC;border-radius:9px;background:#FFFDF9;font-family:'IBM Plex Sans',sans-serif;font-size:13px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                      <input value="{{ e.w }}" onChange="{{ e.onW }}" style="padding:9px 10px;border:1px solid #E0D9CC;border-radius:9px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A2926;outline:none;text-align:center" style-focus="border-color:#A9854E" />
+                      <input value="{{ e.h }}" onChange="{{ e.onH }}" style="padding:9px 10px;border:1px solid #E0D9CC;border-radius:9px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A2926;outline:none;text-align:center" style-focus="border-color:#A9854E" />
+                      <input value="{{ e.qty }}" onChange="{{ e.onQty }}" style="padding:9px 10px;border:1px solid #E0D9CC;border-radius:9px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A2926;outline:none;text-align:center" style-focus="border-color:#A9854E" />
+                      <div style="text-align:right;font-weight:600;font-size:13.5px;color:#2A2926">{{ e.costFmt }}</div>
+                      <button onClick="{{ e.onRemove }}" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:#FCFAF6;border:1px solid #E0D9CC;cursor:pointer;color:#A8705E" style-hover="border-color:#B5705E;background:#F8EDE9">
+                        <svg width="14" height="14" viewBox="0 0 16 16"><path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      </button>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:13px;padding-top:12px;border-top:1px solid #F1EBE0">
+                  <button onClick="{{ lv.onAddElem }}" style="display:inline-flex;align-items:center;gap:6px;background:none;border:none;cursor:pointer;color:#8A6A2C;font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;padding:0">
+                    <svg width="13" height="13" viewBox="0 0 15 15"><rect x="6.6" y="2" width="1.8" height="11" rx="0.9" fill="currentColor"/><rect x="2" y="6.6" width="11" height="1.8" rx="0.9" fill="currentColor"/></svg>
+                    Dodaj element
+                  </button>
+                  <span style="font-size:13px;color:#57544E">{{ lv.areaFmt }} m² · <strong style="color:#2A2926">{{ lv.subtotalFmt }}</strong></span>
+                </div>
+              </div>
+            </sc-for>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 6px">
+              <span style="font-size:13.5px;color:#57544E">Powierzchnia łączna: <strong style="color:#2A2926">{{ totalAreaFmt }} m²</strong></span>
+              <span style="font-size:15px;font-weight:600;color:#2A2926">Kamień: {{ materialFmt }}</span>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ===== STEP 3 — OPASKA ===== -->
+        <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:22px 24px">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:14px">Rodzaj opaski</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <sc-for list="{{ opaskaKindOptions }}" as="o" hint-placeholder-count="5">
+                <button onClick="{{ o.onSelect }}" style="padding:11px 16px;border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:500;background:{{ o.bg }};color:{{ o.fg }};border:1px solid {{ o.border }}">{{ o.label }}</button>
+              </sc-for>
+            </div>
+
+            <sc-if value="{{ opaskaIsBrak }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:18px;padding:18px;text-align:center;color:#8B877E;font-size:13.5px;background:#F7F2EA;border-radius:10px">Bez opaski — nie wliczana do wyceny.</div>
+            </sc-if>
+
+            <sc-if value="{{ showOpaskaFields }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:20px">
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:12px">Szerokość opaski z każdej strony (cm)</div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+                  <div>
+                    <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Prawa</label>
+                    <input value="{{ f.opaska.right }}" onChange="{{ ho.right }}" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Lewa</label>
+                    <input value="{{ f.opaska.left }}" onChange="{{ ho.left }}" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Przód</label>
+                    <input value="{{ f.opaska.front }}" onChange="{{ ho.front }}" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                  </div>
+                  <div>
+                    <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Tył</label>
+                    <input value="{{ f.opaska.back }}" onChange="{{ ho.back }}" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                  </div>
+                </div>
+
+                <sc-if value="{{ showKostkaPrice }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin-top:20px">
+                    <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Cena kostki (zł/m²)</label>
+                    <input value="{{ f.opaska.kostkaRate }}" onChange="{{ ho.kostkaRate }}" placeholder="np. 320" style="width:200px;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ showOpaskaMaterial }}" hint-placeholder-val="{{ true }}">
+                  <div style="margin-top:20px">
+                    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:12px">Materiał wykładziny</div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap">
+                      <sc-for list="{{ opaskaMatButtons }}" as="mb" hint-placeholder-count="2">
+                        <button onClick="{{ mb.onSelect }}" style="display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:9px;cursor:pointer;background:{{ mb.bg }};border:1px solid {{ mb.border }}">
+                          <span style="width:16px;height:16px;border-radius:4px;background:{{ mb.swatch }};flex-shrink:0;border:1px solid rgba(0,0,0,0.08)"></span>
+                          <span style="font-size:13px;font-weight:500;color:{{ mb.fg }}">{{ mb.label }}</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:14px;border-top:1px solid #ECE4D7">
+                  <span style="font-size:13.5px;color:#57544E">{{ opaskaMetaLabel }}: <strong style="color:#2A2926">{{ opaskaAreaFmt }} m²</strong></span>
+                  <span style="font-size:15px;font-weight:600;color:#2A2926">{{ opaskaFmt }}</span>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <!-- ===== STEP 4 — TABLICA ===== -->
+        <sc-if value="{{ isStep4 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:22px 24px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:14px">Schemat tablicy</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <sc-for list="{{ schematOptions }}" as="o" hint-placeholder-count="4">
+                  <button onClick="{{ o.onSelect }}" style="flex:1;min-width:150px;text-align:left;padding:14px 16px;border-radius:12px;cursor:pointer;background:{{ o.bg }};border:1px solid {{ o.border }}">
+                    <div style="font-size:14.5px;font-weight:600;color:{{ o.fg }}">{{ o.label }}</div>
+                    <div style="font-size:12px;color:{{ o.sub }};margin-top:3px">{{ o.hint }}</div>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:22px 24px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:14px">Elementy i materiał</div>
+              <div style="display:grid;grid-template-columns:1.3fr 70px 70px 1.4fr 104px;gap:12px;padding:0 4px 9px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:#9B968C">
+                <div>Element</div><div>Szer.</div><div>Wys.</div><div>Materiał</div><div style="text-align:right">Koszt</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:11px">
+                <sc-for list="{{ tablicaElemVMs }}" as="e" hint-placeholder-count="2">
+                  <div style="display:grid;grid-template-columns:1.3fr 70px 70px 1.4fr 104px;gap:12px;align-items:center">
+                    <div style="font-size:13.5px;font-weight:500;color:#2A2926">{{ e.name }}</div>
+                    <input value="{{ e.w }}" onChange="{{ e.onW }}" style="padding:9px 10px;border:1px solid #E0D9CC;border-radius:9px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A2926;outline:none;text-align:center" style-focus="border-color:#A9854E" />
+                    <input value="{{ e.h }}" onChange="{{ e.onH }}" style="padding:9px 10px;border:1px solid #E0D9CC;border-radius:9px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#2A2926;outline:none;text-align:center" style-focus="border-color:#A9854E" />
+                    <div style="display:flex;gap:5px;flex-wrap:wrap">
+                      <sc-for list="{{ e.matButtons }}" as="mb" hint-placeholder-count="2">
+                        <button onClick="{{ mb.onSelect }}" style="display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:8px;cursor:pointer;background:{{ mb.bg }};border:1px solid {{ mb.border }}">
+                          <span style="width:13px;height:13px;border-radius:4px;background:{{ mb.swatch }};flex-shrink:0;border:1px solid rgba(0,0,0,0.08)"></span>
+                          <span style="font-size:12px;font-weight:500;color:{{ mb.fg }}">{{ mb.label }}</span>
+                        </button>
+                      </sc-for>
+                    </div>
+                    <div style="text-align:right;font-weight:600;font-size:13.5px;color:#2A2926">{{ e.costFmt }}</div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:22px 24px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:14px">Liternictwo</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                <sc-for list="{{ literyOptions }}" as="o" hint-placeholder-count="2">
+                  <button onClick="{{ o.onSelect }}" style="text-align:left;padding:12px 16px;border-radius:11px;cursor:pointer;background:{{ o.bg }};border:1px solid {{ o.border }}">
+                    <div style="font-size:14px;font-weight:600;color:{{ o.fg }}">{{ o.label }}</div>
+                    <div style="font-size:12px;color:{{ o.sub }};margin-top:2px">{{ o.hint }}</div>
+                  </button>
+                </sc-for>
+                <div style="margin-left:6px">
+                  <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Liczba liter</label>
+                  <input value="{{ f.tablica.liczbaLiter }}" onChange="{{ ht.liczbaLiter }}" style="width:110px;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid #ECE4D7">
+                <span style="font-size:13.5px;color:#57544E">{{ literyMetaLabel }}</span>
+                <span style="font-size:15px;font-weight:600;color:#2A2926">Tablica razem: {{ tablicaFmt }}</span>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- ===== STEP 5 — MONTAŻ / TRANSPORT ===== -->
+        <sc-if value="{{ isStep5 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:16px">
+
+            <!-- Fundament -->
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:20px 22px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+                <button onClick="{{ tg.fundamentOn }}" style="display:inline-flex;align-items:center;gap:11px;cursor:pointer;background:none;border:none;padding:0">
+                  <span style="width:46px;height:26px;border-radius:999px;background:{{ fundamentTrackBg }};position:relative;display:inline-block">
+                    <span style="position:absolute;top:3px;left:{{ fundamentKnobLeft }};width:20px;height:20px;border-radius:50%;background:#FCFAF6"></span>
+                  </span>
+                  <span style="font-size:15px;font-weight:600;color:#2A2926">Fundament betonowy</span>
+                </button>
+                <span style="font-size:15px;font-weight:600;color:#2A2926">{{ fundamentFmt }}</span>
+              </div>
+              <sc-if value="{{ f.montaz.fundamentOn }}" hint-placeholder-val="{{ true }}">
+                <div>
+                  <div style="font-size:12.5px;color:#8B877E;margin:12px 0 14px">{{ fundamentAutoNote }}</div>
+                  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:end">
+                    <div>
+                      <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Objętość betonu (m³)</label>
+                      <input value="{{ fundamentVolDisplay }}" onChange="{{ hm.fundamentVol }}" style="width:140px;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                    </div>
+                    <div>
+                      <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Stawka (zł/m³)</label>
+                      <input value="{{ f.montaz.fundamentRate }}" onChange="{{ hm.fundamentRate }}" style="width:140px;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+
+            <!-- Montaż na cmentarzu -->
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:20px 22px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+                <button onClick="{{ tg.cmentarzOn }}" style="display:inline-flex;align-items:center;gap:11px;cursor:pointer;background:none;border:none;padding:0">
+                  <span style="width:46px;height:26px;border-radius:999px;background:{{ cmentarzTrackBg }};position:relative;display:inline-block">
+                    <span style="position:absolute;top:3px;left:{{ cmentarzKnobLeft }};width:20px;height:20px;border-radius:50%;background:#FCFAF6"></span>
+                  </span>
+                  <span style="font-size:15px;font-weight:600;color:#2A2926">Montaż na cmentarzu</span>
+                </button>
+                <span style="font-size:15px;font-weight:600;color:#2A2926">{{ cmentarzFmt }}</span>
+              </div>
+              <sc-if value="{{ f.montaz.cmentarzOn }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:14px">
+                  <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Kwota za montaż (zł)</label>
+                  <input value="{{ f.montaz.cmentarzKwota }}" onChange="{{ hm.cmentarzKwota }}" placeholder="np. 800" style="width:180px;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                </div>
+              </sc-if>
+            </div>
+
+            <!-- Transport -->
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:20px 22px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px">
+                <div>
+                  <div style="font-size:15px;font-weight:600;color:#2A2926">Transport — dojazd na cmentarz</div>
+                  <div style="font-size:12.5px;color:#8B877E;margin-top:3px">Liczony w obie strony (× 2)</div>
+                </div>
+                <span style="font-size:15px;font-weight:600;color:#2A2926">{{ transportFmt }}</span>
+              </div>
+              <div style="display:flex;gap:14px;flex-wrap:wrap">
+                <div>
+                  <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Odległość w jedną stronę (km)</label>
+                  <input value="{{ f.montaz.transportKm }}" onChange="{{ hm.transportKm }}" style="width:200px;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                </div>
+                <div>
+                  <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Stawka (zł/km)</label>
+                  <input value="{{ f.montaz.transportRate }}" onChange="{{ hm.transportRate }}" style="width:140px;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </sc-if>
+
+        <!-- ===== STEP 6 — PODSUMOWANIE ===== -->
+        <sc-if value="{{ isStep6 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:22px 24px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:6px">Pozycje wyceny</div>
+              <div>
+                <sc-for list="{{ summaryItems }}" as="it" hint-placeholder-count="5">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #F1EBE0">
+                    <div style="min-width:0">
+                      <div style="font-size:14px;font-weight:500;color:#2A2926">{{ it.label }}</div>
+                      <div style="font-size:12px;color:#9B968C;margin-top:2px">{{ it.detail }}</div>
+                    </div>
+                    <div style="font-family:'Spectral',serif;font-weight:600;font-size:16px;color:#2A2926;white-space:nowrap">{{ it.amountFmt }}</div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:15px;margin-top:4px">
+                <span style="font-size:14px;color:#57544E">Suma netto</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:#2A2926">{{ nettoFmt }}</span>
+              </div>
+            </div>
+
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:22px 24px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:14px">Narzut / marża</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <sc-for list="{{ narzutOptions }}" as="o" hint-placeholder-count="5">
+                  <button onClick="{{ o.onSelect }}" style="padding:9px 16px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600;font-family:'IBM Plex Mono',monospace;background:{{ o.bg }};color:{{ o.fg }};border:1px solid {{ o.border }}">{{ o.label }}</button>
+                </sc-for>
+                <div style="display:flex;align-items:center;gap:8px;margin-left:6px">
+                  <input value="{{ f.narzut }}" onChange="{{ h.narzut }}" style="width:64px;padding:9px 11px;border:1px solid #E0D9CC;border-radius:9px;background:#FFFDF9;font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:#2A2926;outline:none;text-align:center" style-focus="border-color:#A9854E" />
+                  <span style="font-size:13px;color:#8B877E">% własny</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#FCFAF6;border:1px solid #ECE4D7;border-radius:14px;padding:22px 24px">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#9B968C;margin-bottom:14px">Dane klienta</div>
+              <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px">
+                <div>
+                  <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Imię i nazwisko / rodzina</label>
+                  <input value="{{ f.klient.name }}" onChange="{{ hk.name }}" placeholder="np. Rodzina Kowalczyk" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                </div>
+                <div>
+                  <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Telefon</label>
+                  <input value="{{ f.klient.phone }}" onChange="{{ hk.phone }}" placeholder="np. 600 123 456" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                </div>
+                <div>
+                  <label style="display:block;font-size:12.5px;font-weight:500;color:#57544E;margin-bottom:7px">Cmentarz / miejscowość</label>
+                  <input value="{{ f.klient.city }}" onChange="{{ hk.city }}" placeholder="np. Lublin" style="width:100%;padding:11px 13px;border:1px solid #E0D9CC;border-radius:10px;background:#FFFDF9;font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:#2A2926;outline:none" style-focus="border-color:#A9854E" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <!-- NAV -->
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px">
+          <button onClick="{{ onBack }}" style="display:inline-flex;align-items:center;gap:8px;background:#FCFAF6;color:{{ backFg }};border:1px solid #E0D9CC;border-radius:11px;padding:13px 20px;font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600;cursor:{{ backCursor }}" style-hover="border-color:#A9854E">
+            <svg width="15" height="15" viewBox="0 0 16 16"><path d="M10 2L4 8l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Wstecz
+          </button>
+          <button onClick="{{ onNext }}" style="display:inline-flex;align-items:center;gap:9px;background:#2E2C28;color:#F4EFE7;border:none;border-radius:11px;padding:13px 24px;font-family:'IBM Plex Sans',sans-serif;font-size:14.5px;font-weight:600;cursor:pointer" style-hover="background:#A9854E;color:#211F1C">
+            {{ nextLabel }}
+            <svg width="15" height="15" viewBox="0 0 16 16"><path d="M6 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- LIVE SUMMARY -->
+      <div style="width:312px;flex-shrink:0;position:sticky;top:24px;background:#2E2C28;border-radius:16px;padding:24px;box-shadow:0 18px 40px -24px rgba(40,38,34,0.55)">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#B89A63">Podgląd wyceny</div>
+        <div style="font-family:'Spectral',serif;font-weight:600;font-size:38px;color:#F4EFE7;line-height:1;margin-top:12px">{{ totalFmt }}</div>
+        <div style="font-size:12.5px;color:#A39C8F;margin-top:8px">brutto z narzutem {{ f.narzut }}%</div>
+
+        <div style="height:1px;background:#46423B;margin:20px 0"></div>
+
+        <div style="display:flex;flex-direction:column;gap:13px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:13px;color:#CFC9BE">Kamień (poziomy)</span>
+            <span style="font-size:13.5px;font-weight:600;color:#F4EFE7;font-family:'IBM Plex Mono',monospace">{{ materialFmt }}</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:13px;color:#CFC9BE">Opaska</span>
+            <span style="font-size:13.5px;font-weight:600;color:#F4EFE7;font-family:'IBM Plex Mono',monospace">{{ opaskaFmt }}</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:13px;color:#CFC9BE">Tablica i litery</span>
+            <span style="font-size:13.5px;font-weight:600;color:#F4EFE7;font-family:'IBM Plex Mono',monospace">{{ tablicaFmt }}</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span style="font-size:13px;color:#CFC9BE">Montaż i transport</span>
+            <span style="font-size:13.5px;font-weight:600;color:#F4EFE7;font-family:'IBM Plex Mono',monospace">{{ montazFmt }}</span>
+          </div>
+        </div>
+
+        <div style="height:1px;background:#46423B;margin:18px 0"></div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">
+          <span style="font-size:13px;color:#A39C8F">Suma netto</span>
+          <span style="font-size:13.5px;color:#CFC9BE;font-family:'IBM Plex Mono',monospace">{{ nettoFmt }}</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:13px;color:#A39C8F">Narzut {{ f.narzut }}%</span>
+          <span style="font-size:13.5px;color:#9FC79A;font-family:'IBM Plex Mono',monospace">+{{ narzutFmt }}</span>
+        </div>
+
+        <button onClick="{{ onSave }}" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#A9854E;color:#211F1C;border:none;border-radius:11px;padding:14px;font-family:'IBM Plex Sans',sans-serif;font-size:14.5px;font-weight:600;cursor:pointer;margin-top:22px" style-hover="background:#B89455">
+          <svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {{ saveLabel }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  // base = cena za m² przy grubości 5 cm (stawki przykładowe — do potwierdzenia)
+  MATERIALS = {
+    'Bengal Black':    { swatch:'#2B2B2E', base:640 },
+    'Bohus Red':       { swatch:'#7C4A40', base:590 },
+    'Steel Grey':      { swatch:'#6E6E72', base:540 },
+    'Impala':          { swatch:'#5A5A60', base:500 },
+    'Granit Strzegom': { swatch:'#9A9A93', base:420 },
+    'Biała Marianna':  { swatch:'#E4E0D6', base:640 },
+    'Paradiso':        { swatch:'#7A6E74', base:560 },
+  };
+  TYPES = {
+    'pojedynczy': { label:'Pojedynczy', hint:'1 osoba · standard', grobLen:240, grobWid:110 },
+    'podwojny':   { label:'Podwójny',   hint:'2 osoby · szerszy',  grobLen:240, grobWid:200 },
+    'urnowy':     { label:'Urnowy',     hint:'urnowy · mniejszy',  grobLen:100, grobWid:80 },
+    'dzieciecy':  { label:'Dziecięcy',  hint:'dziecięcy',          grobLen:140, grobWid:70 },
+  };
+  SCHEMATY = {
+    'slupek-sciana': { label:'Słupek-ściana', hint:'tablica 95×65 + słupek 30×110', elements:[ {name:'Tablica', w:95, h:65}, {name:'Słupek', w:30, h:110} ] },
+    'tablica':       { label:'Tablica klasyczna', hint:'pojedyncza tablica 50×70', elements:[ {name:'Tablica', w:50, h:70} ] },
+    'serce':         { label:'Serce', hint:'tablica 60×60', elements:[ {name:'Tablica (serce)', w:60, h:60} ] },
+    'ksiega':        { label:'Księga', hint:'tablica 90×50', elements:[ {name:'Tablica (księga)', w:90, h:50} ] },
+  };
+  KOSTKA_RATE = { 'kostka-granitowa':350, 'kostka-betonowa':130, 'kostka-posypka':190 }; // zł/m² (przykładowe)
+  OPASKA_LABELS = { 'brak':'Brak', 'kostka-granitowa':'Kostka granitowa', 'kostka-betonowa':'Kostka betonowa', 'kostka-posypka':'Kostka z posypką', 'wykladziny':'Wykładziny' };
+  LETTER_KUTE = 18; // zł / litera (piaskowane w cenie)
+  OPASKA_TH = 3; FUND_FACTOR = 0.6;
+
+  presetLevels(type, variant) {
+    const okl = { id:'okl', name:'Okładziny', matRef:'main', th:5, elements:[
+      { name:'Przednia', w:120, h:31, qty:1 },
+      { name:'Podłużna', w:219, h:15, qty:2 },
+      { name:'Wstawka', w:90, h:31, qty:1 },
+    ]};
+    if (type === 'pojedynczy') {
+      if (variant === 'pasek') {
+        return [
+          okl,
+          { id:'cok', name:'Cokoły', matRef:'main', th:5, elements:[ {name:'Poprzeczny', w:105, h:25, qty:2}, {name:'Podłużny', w:200, h:25, qty:2} ]},
+          { id:'pas', name:'Paski', matRef:'pom1', th:5, elements:[ {name:'Poprzeczny', w:100, h:5, qty:2}, {name:'Podłużny', w:195, h:5, qty:2} ]},
+          { id:'plyta', name:'Płyta', matRef:'main', th:5, elements:[ {name:'Płyta', w:211, h:105, qty:1} ]},
+        ];
+      }
+      return [
+        okl,
+        { id:'cok', name:'Cokoły', matRef:'main', th:5, elements:[ {name:'Podłużny', w:193, h:25, qty:2}, {name:'Poprzeczny', w:98, h:25, qty:2} ]},
+        { id:'plyta', name:'Płyta', matRef:'main', th:5, elements:[ {name:'Płyta', w:211, h:105, qty:1} ]},
+      ];
+    }
+    if (type === 'podwojny') {
+      return [
+        { id:'okl', name:'Okładziny', matRef:'main', th:5, elements:[ {name:'Przednia', w:200, h:31, qty:1}, {name:'Podłużna', w:219, h:15, qty:2}, {name:'Wstawka', w:170, h:31, qty:1} ]},
+        { id:'cok', name:'Cokoły', matRef:'main', th:5, elements:[ {name:'Podłużny', w:193, h:25, qty:2}, {name:'Poprzeczny', w:178, h:25, qty:2} ]},
+        { id:'plyta', name:'Płyta', matRef:'main', th:5, elements:[ {name:'Płyta', w:211, h:185, qty:1} ]},
+      ];
+    }
+    if (type === 'urnowy') {
+      return [
+        { id:'okl', name:'Okładziny', matRef:'main', th:5, elements:[ {name:'Przednia', w:80, h:25, qty:1}, {name:'Podłużna', w:90, h:15, qty:2} ]},
+        { id:'plyta', name:'Płyta', matRef:'main', th:5, elements:[ {name:'Płyta', w:90, h:80, qty:1} ]},
+      ];
+    }
+    return [
+      { id:'okl', name:'Okładziny', matRef:'main', th:5, elements:[ {name:'Przednia', w:70, h:25, qty:1}, {name:'Podłużna', w:130, h:12, qty:2} ]},
+      { id:'plyta', name:'Płyta', matRef:'main', th:5, elements:[ {name:'Płyta', w:121, h:65, qty:1} ]},
+    ];
+  }
+
+  presetTablica(schemat) {
+    return this.SCHEMATY[schemat].elements.map(e => ({ name:e.name, w:e.w, h:e.h, matRef:'main' }));
+  }
+
+  state = {
+    step: 0,
+    form: {
+      materials: { main:'Bengal Black', pom:['Granit Strzegom'] },
+      type: 'pojedynczy', variant: 'standard',
+      grobLen: 240, grobWid: 110,
+      levels: null, // set in init
+      opaska: { kind:'wykladziny', right:20, left:20, front:40, back:15, matRef:'main', kostkaRate:350 },
+      tablica: { schemat:'slupek-sciana', elements:null, litery:'piaskowane', liczbaLiter:60 },
+      montaz: { fundamentOn:true, fundamentVol:'', fundamentTouched:false, fundamentRate:450, cmentarzOn:false, cmentarzKwota:800, transportKm:25, transportRate:4 },
+      narzut: 15,
+      klient: { name:'', phone:'', city:'' },
+    },
+  };
+
+  componentWillMount(){ this.ensureInit(); }
+  ensureInit(){
+    const f=this.state.form;
+    if(!f.levels) f.levels=this.presetLevels(f.type, f.variant);
+    if(!f.tablica.elements) f.tablica.elements=this.presetTablica(f.tablica.schemat);
+  }
+
+  num(v){ const n=parseFloat(String(v).replace(',','.')); return isNaN(n)?0:n; }
+  fmt(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + ' zł'; }
+  fmtNum(n){ return (Math.round(n*100)/100).toString().replace('.',','); }
+  priceM2(name, th){ const m=this.MATERIALS[name]; if(!m) return 0; return Math.round(m.base*(0.7+0.06*this.num(th))); }
+  resolveMat(ref){ const f=this.state.form; if(ref==='pom1') return f.materials.pom[0]||f.materials.main; if(ref==='pom2') return f.materials.pom[1]||f.materials.main; return f.materials.main; }
+  availRefs(){ const f=this.state.form; const a=[{ref:'main', name:f.materials.main}]; if(f.materials.pom[0]) a.push({ref:'pom1', name:f.materials.pom[0]}); if(f.materials.pom[1]) a.push({ref:'pom2', name:f.materials.pom[1]}); return a; }
+
+  setForm(mut){ this.setState(s=>{ const f=JSON.parse(JSON.stringify(s.form)); mut(f); return { form:f }; }); }
+  setMain(name){ this.setForm(f=>{ f.materials.main=name; }); }
+  toggleAux(name){ this.setForm(f=>{ const i=f.materials.pom.indexOf(name); if(i>=0) f.materials.pom.splice(i,1); else if(f.materials.pom.length<2) f.materials.pom.push(name); }); }
+  setType(type){ this.setForm(f=>{ f.type=type; if(type!=='pojedynczy') f.variant='standard'; f.grobLen=this.TYPES[type].grobLen; f.grobWid=this.TYPES[type].grobWid; f.levels=this.presetLevels(type, f.variant); }); }
+  setVariant(v){ this.setForm(f=>{ f.variant=v; f.levels=this.presetLevels(f.type, v); }); }
+  setLevel(li,k,v){ this.setForm(f=>{ f.levels[li][k]=v; }); }
+  setElem(li,ei,k,v){ this.setForm(f=>{ f.levels[li].elements[ei][k]=v; }); }
+  addElem(li){ this.setForm(f=>{ f.levels[li].elements.push({name:'Element', w:50, h:25, qty:1}); }); }
+  removeElem(li,ei){ this.setForm(f=>{ f.levels[li].elements.splice(ei,1); if(!f.levels[li].elements.length) f.levels[li].elements.push({name:'Element', w:50, h:25, qty:1}); }); }
+  setOpaska(k,v){ this.setForm(f=>{ f.opaska[k]=v; if(k==='kind'){ const def=this.KOSTKA_RATE[v]; if(def!=null) f.opaska.kostkaRate=def; } }); }
+  setSchemat(s){ this.setForm(f=>{ f.tablica.schemat=s; f.tablica.elements=this.presetTablica(s); }); }
+  setTabElem(ei,k,v){ this.setForm(f=>{ f.tablica.elements[ei][k]=v; }); }
+  setTab(k,v){ this.setForm(f=>{ f.tablica[k]=v; }); }
+  setMontaz(k,v){ this.setForm(f=>{ f.montaz[k]=v; }); }
+  toggleMontaz(k){ this.setForm(f=>{ f.montaz[k]=!f.montaz[k]; }); }
+  setNarzut(v){ this.setForm(f=>{ f.narzut=v; }); }
+  setKlient(k,v){ this.setForm(f=>{ f.klient[k]=v; }); }
+
+  levelArea(lv){ return lv.elements.reduce((s,e)=> s + this.num(e.w)*this.num(e.h)*this.num(e.qty)/10000, 0); }
+
+  opaskaArea(allow){
+    const f=this.state.form, o=f.opaska;
+    const len=this.num(f.grobLen)/100, wid=this.num(f.grobWid)/100;
+    const r=this.num(o.right)/100, l=this.num(o.left)/100, fr=this.num(o.front)/100, bk=this.num(o.back)/100;
+    const rightA=len*(r+allow), leftA=len*(l+allow);
+    const span=wid+(r+allow)+(l+allow);
+    const frontA=span*(fr+allow), backA=span*(bk+allow);
+    return rightA+leftA+frontA+backA;
+  }
+
+  calc(){
+    const f=this.state.form;
+    // levels
+    let material=0, totalArea=0;
+    const levelCosts=f.levels.map(lv=>{ const a=this.levelArea(lv); const c=a*this.priceM2(this.resolveMat(lv.matRef), lv.th); material+=c; totalArea+=a; return {area:a, cost:c}; });
+    // opaska — wykładziny: obrys z naddatkiem +5 cm na stronę; kostka: dokładny obrys, cena ręczna zł/m²
+    let opaska=0, oArea=0;
+    if(f.opaska.kind==='wykladziny'){ oArea=this.opaskaArea(0.05); opaska=oArea*this.priceM2(this.resolveMat(f.opaska.matRef), this.OPASKA_TH); }
+    else if(f.opaska.kind!=='brak'){ oArea=this.opaskaArea(0); opaska=oArea*this.num(f.opaska.kostkaRate); }
+    // tablica
+    let tStone=0; f.tablica.elements.forEach(e=>{ tStone+=this.num(e.w)*this.num(e.h)/10000*this.priceM2(this.resolveMat(e.matRef), this.OPASKA_TH); });
+    const letters=f.tablica.litery==='kute'? this.num(f.tablica.liczbaLiter)*this.LETTER_KUTE : 0;
+    const tablica=tStone+letters;
+    // montaż
+    const autoVol=oArea*this.FUND_FACTOR;
+    const fundVol=f.montaz.fundamentTouched? this.num(f.montaz.fundamentVol):autoVol;
+    const fundament=f.montaz.fundamentOn? fundVol*this.num(f.montaz.fundamentRate):0;
+    const cmentarz=f.montaz.cmentarzOn? this.num(f.montaz.cmentarzKwota):0;
+    const transport=this.num(f.montaz.transportKm)*this.num(f.montaz.transportRate)*2;
+    const montaz=fundament+cmentarz+transport;
+    // totals
+    const netto=material+opaska+tablica+montaz;
+    const narzut=netto*this.num(f.narzut)/100;
+    const total=netto+narzut;
+    return { levelCosts, material, totalArea, oArea, opaska, tStone, letters, tablica, autoVol, fundVol, fundament, cmentarz, transport, montaz, netto, narzut, total };
+  }
+
+  matButtonsFor(currentRef, onSelect){
+    return this.availRefs().map(r=>{
+      const active=currentRef===r.ref;
+      return { label:r.name, swatch:this.MATERIALS[r.name]? this.MATERIALS[r.name].swatch:'#999', onSelect:()=>onSelect(r.ref),
+        bg: active?'#2E2C28':'#FFFDF9', fg: active?'#F4EFE7':'#57544E', border: active?'#2E2C28':'#E0D9CC' };
+    });
+  }
+
+  renderVals(){
+    this.ensureInit();
+    const f=this.state.form, c=this.calc(), step=this.state.step;
+    const labels=['Materiały','Wymiary','Opaska','Tablica','Montaż','Podsumowanie'];
+    const steps=labels.map((label,i)=>{ const active=i===step, done=i<step; return { label, num:String(i+1), onGo:()=>this.setState({step:i}),
+      bg: active?'#2E2C28':'#FCFAF6', border: active?'#2E2C28':'#E6DECF', fg: active?'#F4EFE7':'#57544E',
+      numBg: active?'#A9854E':(done?'#D8C9A8':'#EFE8DA'), numFg: active?'#211F1C':'#7A6A4D' }; });
+
+    // step 1
+    const mainMatOptions=Object.keys(this.MATERIALS).map(name=>{ const active=f.materials.main===name; return { label:name, swatch:this.MATERIALS[name].swatch, onSelect:()=>this.setMain(name),
+      bg: active?'#2E2C28':'#FFFDF9', fg: active?'#F4EFE7':'#57544E', border: active?'#2E2C28':'#E0D9CC' }; });
+    const auxMatOptions=Object.keys(this.MATERIALS).map(name=>{ const active=f.materials.pom.includes(name); const isMain=f.materials.main===name; const disabled=(!active&&f.materials.pom.length>=2)||isMain;
+      return { label:name, swatch:this.MATERIALS[name].swatch, active, onToggle:()=> disabled?null:this.toggleAux(name),
+        bg: active?'#2E2C28':'#FFFDF9', fg: active?'#F4EFE7':'#57544E', border: active?'#2E2C28':'#E0D9CC',
+        opacity: disabled?'0.4':'1', cursor: disabled?'not-allowed':'pointer' }; });
+
+    // step 2
+    const typeOptions=Object.keys(this.TYPES).map(t=>{ const active=f.type===t; return { label:this.TYPES[t].label, hint:this.TYPES[t].hint, onSelect:()=>this.setType(t),
+      bg: active?'#2E2C28':'#FFFDF9', border: active?'#2E2C28':'#E0D9CC', fg: active?'#F4EFE7':'#2A2926', sub: active?'#A39C8F':'#8B877E' }; });
+    const variantOptions=[['standard','Standardowy'],['pasek','Na pasku']].map(([v,label])=>{ const active=f.variant===v; return { label, onSelect:()=>this.setVariant(v),
+      bg: active?'#2E2C28':'#FFFDF9', fg: active?'#F4EFE7':'#57544E', border: active?'#2E2C28':'#E0D9CC' }; });
+    const levelVMs=f.levels.map((lv,li)=>({
+      name:lv.name, th:lv.th,
+      onTh:(e)=>this.setLevel(li,'th',e.target.value),
+      onAddElem:()=>this.addElem(li),
+      areaFmt:this.fmtNum(c.levelCosts[li].area), subtotalFmt:this.fmt(c.levelCosts[li].cost),
+      matButtons:this.matButtonsFor(lv.matRef,(ref)=>this.setLevel(li,'matRef',ref)),
+      elements:lv.elements.map((e,ei)=>({ name:e.name, w:e.w, h:e.h, qty:e.qty,
+        costFmt:this.fmt(this.num(e.w)*this.num(e.h)*this.num(e.qty)/10000*this.priceM2(this.resolveMat(lv.matRef), lv.th)),
+        onName:(ev)=>this.setElem(li,ei,'name',ev.target.value), onW:(ev)=>this.setElem(li,ei,'w',ev.target.value),
+        onH:(ev)=>this.setElem(li,ei,'h',ev.target.value), onQty:(ev)=>this.setElem(li,ei,'qty',ev.target.value),
+        onRemove:()=>this.removeElem(li,ei) })),
+    }));
+
+    // step 3
+    const opaskaKindOptions=Object.keys(this.OPASKA_LABELS).map(k=>{ const active=f.opaska.kind===k; return { label:this.OPASKA_LABELS[k], onSelect:()=>this.setOpaska('kind',k),
+      bg: active?'#2E2C28':'#FFFDF9', fg: active?'#F4EFE7':'#57544E', border: active?'#2E2C28':'#E0D9CC' }; });
+    const isWykladziny=f.opaska.kind==='wykladziny';
+    const isKostka=f.opaska.kind!=='brak' && f.opaska.kind!=='wykladziny';
+    const ho={}; ['right','left','front','back','kostkaRate'].forEach(k=> ho[k]=(e)=>this.setOpaska(k,e.target.value));
+
+    // step 4
+    const schematOptions=Object.keys(this.SCHEMATY).map(s=>{ const active=f.tablica.schemat===s; return { label:this.SCHEMATY[s].label, hint:this.SCHEMATY[s].hint, onSelect:()=>this.setSchemat(s),
+      bg: active?'#2E2C28':'#FFFDF9', border: active?'#2E2C28':'#E0D9CC', fg: active?'#F4EFE7':'#2A2926', sub: active?'#A39C8F':'#8B877E' }; });
+    const tablicaElemVMs=f.tablica.elements.map((e,ei)=>({ name:e.name, w:e.w, h:e.h,
+      costFmt:this.fmt(this.num(e.w)*this.num(e.h)/10000*this.priceM2(this.resolveMat(e.matRef), this.OPASKA_TH)),
+      onW:(ev)=>this.setTabElem(ei,'w',ev.target.value), onH:(ev)=>this.setTabElem(ei,'h',ev.target.value),
+      matButtons:this.matButtonsFor(e.matRef,(ref)=>this.setTabElem(ei,'matRef',ref)) }));
+    const literyOptions=[['piaskowane','Piaskowane','w cenie'],['kute','Ręcznie kute','+18 zł / litera']].map(([v,label,hint])=>{ const active=f.tablica.litery===v; return { label, hint, onSelect:()=>this.setTab('litery',v),
+      bg: active?'#2E2C28':'#FFFDF9', border: active?'#2E2C28':'#E0D9CC', fg: active?'#F4EFE7':'#2A2926', sub: active?'#A39C8F':'#8B877E' }; });
+    const ht={ liczbaLiter:(e)=>this.setTab('liczbaLiter',e.target.value) };
+    const literyMetaLabel=f.tablica.litery==='kute'? `${this.num(f.tablica.liczbaLiter)} liter kutych · ${this.fmt(c.letters)}` : 'Litery piaskowane — w cenie';
+
+    // step 5
+    const hm={}; ['fundamentRate','cmentarzKwota','transportKm','transportRate'].forEach(k=> hm[k]=(e)=>this.setMontaz(k,e.target.value));
+    hm.fundamentVol=(e)=>{ this.setForm(ff=>{ ff.montaz.fundamentVol=e.target.value; ff.montaz.fundamentTouched=true; }); };
+    const fundamentVolDisplay=f.montaz.fundamentTouched? f.montaz.fundamentVol : this.fmtNum(c.autoVol);
+    const fundamentAutoNote = isWykladziny
+      ? `Auto z opaski: ${this.fmtNum(c.oArea)} m² × 0,6 m = ${this.fmtNum(c.autoVol)} m³ (możesz nadpisać).`
+      : 'Brak wykładziny — objętość wpisz ręcznie.';
+
+    // step 6
+    const summaryItems=[
+      { label:'Kamień — poziomy', detail:`${f.levels.length} poziomów · ${this.fmtNum(c.totalArea)} m² · ${f.materials.main}`, amountFmt:this.fmt(c.material) },
+      { label:'Opaska', detail: f.opaska.kind==='brak'?'brak':`${this.OPASKA_LABELS[f.opaska.kind]} · ${this.fmtNum(c.oArea)} m²`, amountFmt:this.fmt(c.opaska) },
+      { label:'Tablica i liternictwo', detail:`${this.SCHEMATY[f.tablica.schemat].label} · ${f.tablica.litery==='kute'? f.tablica.liczbaLiter+' liter kutych':'litery piaskowane'}`, amountFmt:this.fmt(c.tablica) },
+      { label:'Montaż i transport', detail:`transport ${f.montaz.transportKm} km ×2${f.montaz.fundamentOn?' · fundament':''}${f.montaz.cmentarzOn?' · montaż':''}`, amountFmt:this.fmt(c.montaz) },
+    ];
+    const narzutOptions=[0,10,15,20,25].map(p=>{ const active=this.num(f.narzut)===p; return { label:p+'%', onSelect:()=>this.setNarzut(String(p)),
+      bg: active?'#2E2C28':'#FCFAF6', fg: active?'#F4EFE7':'#57544E', border: active?'#2E2C28':'#E0D9CC' }; });
+    const hk={}; ['name','phone','city'].forEach(k=> hk[k]=(e)=>this.setKlient(k,e.target.value));
+    const h={ grobLen:(e)=>this.setForm(ff=>{ff.grobLen=e.target.value;}), grobWid:(e)=>this.setForm(ff=>{ff.grobWid=e.target.value;}), narzut:(e)=>this.setNarzut(e.target.value) };
+
+    const trackOn='#5E7C56', trackOff='#46423B', knobOn='23px', knobOff='3px';
+
+    return {
+      f, quoteNo:'WYC-2026-0143', typeLabel:this.TYPES[f.type].label, stepNo:String(step+1), steps,
+      isStep1:step===0, isStep2:step===1, isStep3:step===2, isStep4:step===3, isStep5:step===4, isStep6:step===5,
+      // s1
+      mainMatOptions, auxMatOptions, auxCount:String(f.materials.pom.length),
+      // s2
+      typeOptions, showVariant:f.type==='pojedynczy', variantOptions, h,
+      levelVMs, totalAreaFmt:this.fmtNum(c.totalArea), materialFmt:this.fmt(c.material),
+      // s3
+      opaskaKindOptions, opaskaIsBrak:f.opaska.kind==='brak',
+      showOpaskaFields:f.opaska.kind!=='brak', showOpaskaMaterial:isWykladziny, showKostkaPrice:isKostka, ho,
+      opaskaMatButtons:this.matButtonsFor(f.opaska.matRef,(ref)=>this.setOpaska('matRef',ref)),
+      opaskaAreaFmt:this.fmtNum(c.oArea), opaskaFmt:this.fmt(c.opaska),
+      opaskaMetaLabel: isWykladziny?'Powierzchnia wykładziny (z naddatkiem +5 cm)':'Powierzchnia opaski',
+      // s4
+      schematOptions, tablicaElemVMs, literyOptions, ht, literyMetaLabel, tablicaFmt:this.fmt(c.tablica),
+      // s5
+      tg:{ fundamentOn:()=>this.toggleMontaz('fundamentOn'), cmentarzOn:()=>this.toggleMontaz('cmentarzOn') },
+      hm, fundamentVolDisplay, fundamentAutoNote, fundamentFmt:this.fmt(c.fundament),
+      cmentarzFmt:this.fmt(c.cmentarz), transportFmt:this.fmt(c.transport),
+      fundamentTrackBg:f.montaz.fundamentOn?trackOn:trackOff, fundamentKnobLeft:f.montaz.fundamentOn?knobOn:knobOff,
+      cmentarzTrackBg:f.montaz.cmentarzOn?trackOn:trackOff, cmentarzKnobLeft:f.montaz.cmentarzOn?knobOn:knobOff,
+      // s6
+      summaryItems, narzutOptions, hk,
+      // summary money
+      opaskaFmt2:this.fmt(c.opaska), montazFmt:this.fmt(c.montaz), nettoFmt:this.fmt(c.netto), narzutFmt:this.fmt(c.narzut), totalFmt:this.fmt(c.total),
+      // nav
+      onBack:()=>this.setState(s=>({step:Math.max(0,s.step-1)})),
+      onNext:()=>this.setState(s=>({step:Math.min(5,s.step+1)})),
+      backFg: step===0?'#C2BAAB':'#57544E', backCursor: step===0?'default':'pointer',
+      nextLabel: step===5?'Zakończ':'Dalej', saveLabel: step===5?'Zapisz wycenę':'Zapisz szkic', onSave:()=>{},
+    };
+  }
+}
+</script>
+</body>
+</html>
