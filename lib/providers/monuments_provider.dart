@@ -1,15 +1,24 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/monument.dart';
 
 enum MonViewMode { list, detail }
 
 class MonumentsProvider extends ChangeNotifier {
-  List<Monument> _monuments = Monument.samples;
+  List<Monument> _monuments = [];
+  bool _loaded = false;
   MonViewMode _viewMode = MonViewMode.list;
   String? _selectedId;
   String _searchQuery = '';
   String _typeFilter = 'Wszystkie';
+  StreamSubscription? _sub;
 
+  MonumentsProvider() {
+    _init();
+  }
+
+  bool get loaded => _loaded;
   List<Monument> get all => List.unmodifiable(_monuments);
   MonViewMode get viewMode => _viewMode;
   String? get selectedId => _selectedId;
@@ -41,6 +50,51 @@ class MonumentsProvider extends ChangeNotifier {
     return ['Wszystkie', ...ts];
   }
 
+  void _init() {
+    try {
+      _sub = FirebaseFirestore.instance
+          .collection('monuments')
+          .snapshots()
+          .listen(
+        (snap) {
+          _monuments = snap.docs
+              .map((d) => Monument.fromMap(d.id, d.data()))
+              .toList();
+          if (_monuments.isEmpty) _seedSamples();
+          _loaded = true;
+          notifyListeners();
+        },
+        onError: (_) => _fallback(),
+      );
+    } catch (_) {
+      _fallback();
+    }
+  }
+
+  void _fallback() {
+    _monuments = Monument.samples;
+    _loaded = true;
+    notifyListeners();
+  }
+
+  Future<void> _seedSamples() async {
+    try {
+      final batch = FirebaseFirestore.instance.batch();
+      for (final m in Monument.samples) {
+        batch.set(
+          FirebaseFirestore.instance
+              .collection('monuments')
+              .doc(m.exhibitId),
+          m.toMap(),
+        );
+      }
+      await batch.commit();
+    } catch (_) {
+      _monuments = Monument.samples;
+      notifyListeners();
+    }
+  }
+
   void setSelectedId(String? id) {
     _selectedId = id;
     _viewMode = id != null ? MonViewMode.detail : MonViewMode.list;
@@ -63,21 +117,43 @@ class MonumentsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void addMonument(Monument m) {
-    _monuments = [..._monuments, m];
-    notifyListeners();
+  Future<void> addMonument(Monument m) async {
+    try {
+      await FirebaseFirestore.instance
+          .collection('monuments')
+          .doc(m.exhibitId)
+          .set(m.toMap());
+    } catch (_) {
+      _monuments = [..._monuments, m];
+      notifyListeners();
+    }
   }
 
-  void updateMonument(Monument updated) {
-    _monuments = _monuments
-        .map((m) => m.exhibitId == updated.exhibitId ? updated : m)
-        .toList();
-    notifyListeners();
+  Future<void> updateMonument(Monument updated) async {
+    try {
+      await FirebaseFirestore.instance
+          .collection('monuments')
+          .doc(updated.exhibitId)
+          .update(updated.toMap());
+    } catch (_) {
+      _monuments = _monuments
+          .map((m) => m.exhibitId == updated.exhibitId ? updated : m)
+          .toList();
+      notifyListeners();
+    }
   }
 
-  void deleteMonument(String exhibitId) {
-    _monuments = _monuments.where((m) => m.exhibitId != exhibitId).toList();
-    notifyListeners();
+  Future<void> deleteMonument(String exhibitId) async {
+    try {
+      await FirebaseFirestore.instance
+          .collection('monuments')
+          .doc(exhibitId)
+          .delete();
+    } catch (_) {
+      _monuments =
+          _monuments.where((m) => m.exhibitId != exhibitId).toList();
+      notifyListeners();
+    }
   }
 
   Monument? findById(String exhibitId) {
@@ -86,5 +162,11 @@ class MonumentsProvider extends ChangeNotifier {
     } catch (_) {
       return null;
     }
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
   }
 }

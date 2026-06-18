@@ -3,7 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_text_styles.dart';
+import '../../models/quote.dart';
 import '../../models/wizard_state.dart';
+import '../../providers/quotes_provider.dart';
 import '../../providers/wizard_provider.dart';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -364,7 +366,7 @@ class _StickyFooter extends StatelessWidget {
               Expanded(
                 child: GestureDetector(
                   onTap: isLast
-                      ? () => _saveQuote(context, provider)
+                      ? () async => _saveQuote(context, provider)
                       : () => provider.nextStep(),
                   child: Container(
                     padding: const EdgeInsets.symmetric(vertical: 13),
@@ -401,18 +403,52 @@ class _StickyFooter extends StatelessWidget {
     );
   }
 
-  void _saveQuote(BuildContext context, WizardProvider provider) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Wycena zapisana',
-          style: AppTextStyles.ibmSans(size: 14, color: AppColors.background),
-        ),
-        backgroundColor: AppColors.darkPanel,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      ),
+  Future<void> _saveQuote(BuildContext context, WizardProvider provider) async {
+    final result = provider.calc();
+    final s = provider.state;
+    final now = DateTime.now();
+
+    // Generate sequential-style ID based on timestamp
+    final id =
+        'WYC-${now.year}-${now.millisecondsSinceEpoch.toString().substring(7)}';
+    final date = '${now.day.toString().padLeft(2, '0')}.${now.month.toString().padLeft(2, '0')}';
+    final client = [s.client.firstName, s.client.lastName]
+        .where((p) => p.isNotEmpty)
+        .join(' ');
+
+    final category = switch (s.type) {
+      'pojedynczy' || 'podwojny' => 'Nagrobek',
+      _ => 'Nagrobek',
+    };
+
+    final quote = Quote(
+      id: id,
+      client: client.isNotEmpty ? client : 'Klient',
+      date: date,
+      category: category,
+      status: 'Szkic',
+      value: result.total,
     );
+
+    if (context.mounted) {
+      await context.read<QuotesProvider>().addQuote(quote);
+    }
+
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Wycena $id zapisana — ${formatPrice(result.total)}',
+            style: AppTextStyles.ibmSans(size: 14, color: AppColors.background),
+          ),
+          backgroundColor: AppColors.darkPanel,
+          behavior: SnackBarBehavior.floating,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        ),
+      );
+      provider.reset();
+    }
   }
 }
 

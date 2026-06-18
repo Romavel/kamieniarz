@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/app_settings.dart';
 
 class SettingsProvider extends ChangeNotifier {
@@ -6,8 +7,27 @@ class SettingsProvider extends ChangeNotifier {
   AppSettings _current = AppSettings.defaults();
   bool _hasUnsavedChanges = false;
 
+  static const _docPath = 'settings/app';
+
+  SettingsProvider() {
+    _load();
+  }
+
   AppSettings get settings => _current;
   bool get hasUnsavedChanges => _hasUnsavedChanges;
+
+  Future<void> _load() async {
+    try {
+      final doc = await FirebaseFirestore.instance.doc(_docPath).get();
+      if (doc.exists && doc.data() != null) {
+        _saved = AppSettings.fromMap(doc.data()!);
+        _current = _saved;
+        notifyListeners();
+      }
+    } catch (_) {
+      // Keep defaults if Firestore not available
+    }
+  }
 
   void setField(String key, dynamic value) {
     final m = _current.toMap();
@@ -17,10 +37,17 @@ class SettingsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void save() {
+  Future<void> save() async {
     _saved = _current;
     _hasUnsavedChanges = false;
     notifyListeners();
+    try {
+      await FirebaseFirestore.instance
+          .doc(_docPath)
+          .set(_current.toMap());
+    } catch (_) {
+      // Saved locally; Firestore write failed silently
+    }
   }
 
   void discard() {
